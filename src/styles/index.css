@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Anton", "Bebas Neue", Impact, sans-serif;
+  --font-serif-editorial: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ember-950: #2b0903;
+  --color-ember-900: #5c1406;
+  --color-ember-800: #8c2209;
+  --color-ember-700: #b8320a;
+  --color-ember-600: #d9480f;
+  --color-ember-500: #f76707;
+  --color-ember-400: #ff8a2b;
+
+  --color-paper-50: #ffffff;
+  --color-paper-100: #faf8f5;
+  --color-paper-200: #f2ede6;
+  --color-ink-950: #0d0d0d;
+  --color-ink-900: #141414;
+  --color-ink-700: #3d3a36;
+  --color-ink-500: #706b64;
+  --color-ink-300: #cfc8be;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper-100);
+    color: var(--color-ink-950);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-paper-100);
+    color: var(--color-ink-950);
+  }
+
+  .dark body {
+    background-color: #0c0807;
+    color: #f7f3ee;
+  }
+}
+
+/* Subtle SVG Film Grain Overlay */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Hero burnt-orange to deep-red atmospheric gradient */
+.hero-ember-gradient {
+  background:
+    radial-gradient(95% 85% at 18% 22%, rgba(255, 138, 43, 0.42) 0%, rgba(255, 138, 43, 0) 60%),
+    radial-gradient(85% 90% at 48% 58%, rgba(247, 103, 7, 0.55) 0%, rgba(217, 72, 15, 0) 68%),
+    radial-gradient(90% 80% at 8% 88%, rgba(110, 22, 5, 0.85) 0%, rgba(110, 22, 5, 0) 70%),
+    linear-gradient(135deg, #5c1406 0%, #a52a08 32%, #d9480f 62%, #f06514 100%);
+}
+
+/* Editorial clip-path text reveal utility */
+.clip-reveal-line {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Marquee animation for technology ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2ede6;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #140e0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4bbae;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3d2c24;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d9480f;
+}
