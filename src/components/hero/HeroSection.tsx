@@ -81,8 +81,8 @@ export function HeroSection({
         )
         .fromTo(
           portraitRef.current,
-          { opacity: 0, scale: 0.95, x: isDesktop ? -26 : 0, y: 24 },
-          { opacity: 1, scale: 1, x: 0, y: 0, duration: 1.0, ease: 'power3.out' },
+          { opacity: 0, scale: 0.96, y: 24 },
+          { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: 'power3.out' },
           0.2
         );
 
@@ -229,34 +229,36 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* CENTER OVERLAPPING EDITORIAL PORTRAIT */}
-        <div
-          ref={portraitRef}
-          className="pointer-events-none relative z-20 mx-auto -mb-10 flex w-[84%] max-w-[390px] items-end justify-center sm:-mb-14 sm:w-[68%] sm:max-w-[470px] md:-mb-16 md:w-[60%] md:max-w-[520px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mb-0 lg:h-[78%] lg:w-auto lg:max-w-none lg:-translate-x-1/2 xl:h-[83%] 2xl:h-[86%]"
-        >
-          {/* Subtle warm radial rim highlight behind shoulders */}
+        {/* CENTER OVERLAPPING EDITORIAL PORTRAIT (Outer flex wrapper handles centering independently of GSAP transforms) */}
+        <div className="pointer-events-none relative z-20 -mb-10 flex w-full justify-center sm:-mb-14 md:-mb-16 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mb-0 lg:h-[76%] lg:items-end xl:h-[81%] 2xl:h-[85%]">
           <div
-            aria-hidden="true"
-            className="absolute bottom-[12%] left-[12%] h-[58%] w-[62%] rounded-full bg-[#ff8a2b]/28 blur-3xl lg:block"
-          />
-
-          {!imgError ? (
-            <img
-              src={heroPortrait}
-              alt="Kaveesha Rukshan — Frontend Developer and Mobile App Developer"
-              onError={() => setImgError(true)}
-              className="relative z-10 block h-auto w-full object-contain object-bottom drop-shadow-[0_26px_45px_rgba(25,8,2,0.34)] lg:h-full lg:w-auto lg:max-w-none"
-              loading="eager"
-              decoding="async"
+            ref={portraitRef}
+            className="pointer-events-none relative flex w-[84%] max-w-[390px] items-end justify-center sm:w-[68%] sm:max-w-[470px] md:w-[60%] md:max-w-[520px] lg:h-full lg:w-auto lg:max-w-none"
+          >
+            {/* Subtle warm radial rim highlight behind shoulders */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-[12%] left-[12%] h-[58%] w-[62%] rounded-full bg-[#ff8a2b]/28 blur-3xl lg:block"
             />
-          ) : (
-            <div className="relative z-10 flex h-[380px] w-[280px] flex-col items-center justify-end rounded-t-full bg-[#1a1412] p-8 text-white shadow-2xl lg:h-[78%] lg:w-[340px]">
-              <span className="font-display text-7xl text-[#f76707]">KR.</span>
-              <span className="mt-2 font-mono text-xs tracking-widest text-white/60 uppercase">
-                {SITE_CONFIG.fullName}
-              </span>
-            </div>
-          )}
+
+            {!imgError ? (
+              <img
+                src={heroPortrait}
+                alt="Kaveesha Rukshan — Frontend Developer and Mobile App Developer"
+                onError={() => setImgError(true)}
+                className="relative z-10 block h-auto w-full object-contain object-bottom drop-shadow-[0_26px_45px_rgba(25,8,2,0.34)] lg:h-full lg:w-auto lg:max-w-none"
+                loading="eager"
+                decoding="async"
+              />
+            ) : (
+              <div className="relative z-10 flex h-[380px] w-[280px] flex-col items-center justify-end rounded-t-full bg-[#1a1412] p-8 text-white shadow-2xl lg:h-[78%] lg:w-[340px]">
+                <span className="font-display text-7xl text-[#f76707]">KR.</span>
+                <span className="mt-2 font-mono text-xs tracking-widest text-white/60 uppercase">
+                  {SITE_CONFIG.fullName}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* RIGHT INSET WHITE / DARK EDITORIAL PANEL */}
@@ -302,8 +304,8 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right-Column Professional Identity (kept clear of portrait overlap) */}
-          <div className="relative z-30 pt-2 lg:my-auto lg:ml-auto lg:w-[49%] lg:pt-0 xl:w-[47%]">
+          {/* Right-Column Professional Identity (expanded toward left while staying clear of portrait) */}
+          <div className="relative z-30 pt-2 lg:my-auto lg:ml-auto lg:w-[68%] lg:pt-0 xl:w-[66%] 2xl:w-[62%]">
             <div className="hero-right-stagger inline-flex items-center gap-2.5">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d9480f] opacity-75 dark:bg-[#ff8a2b]" />
@@ -328,7 +330,7 @@ export function HeroSection({
           </div>
 
           {/* Bottom-Right Editorial Statement Box (matching reference visual card) */}
-          <div className="hero-right-stagger relative z-30 mt-7 rounded-2xl border border-[#141414]/[0.07] bg-[#faf8f5] p-5 transition-colors dark:border-white/10 dark:bg-[#1e1511] sm:p-6 lg:mt-0 lg:ml-auto lg:w-[52%] xl:w-[49%]">
+          <div className="hero-right-stagger relative z-30 mt-7 rounded-2xl border border-[#141414]/[0.07] bg-[#faf8f5] p-5 transition-colors dark:border-white/10 dark:bg-[#1e1511] sm:p-6 lg:mt-0 lg:ml-auto lg:w-[48%] xl:w-[46%]">
             <span
               aria-hidden="true"
               className="block font-serif-editorial text-4xl leading-none text-[#d9480f] dark:text-[#ff8a2b]"

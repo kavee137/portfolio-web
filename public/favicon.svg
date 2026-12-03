@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="kr-ember" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5c1406" />
+      <stop offset="52%" stop-color="#d9480f" />
+      <stop offset="100%" stop-color="#ff8a2b" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#kr-ember)" />
+  <rect
+    x="2"
+    y="2"
+    width="60"
+    height="60"
+    rx="14"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.18"
+    stroke-width="1.5"
+  />
+  <!-- Bold Geometric KR. Monogram -->
+  <g
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- K -->
+    <path d="M11 19v26" />
+    <path d="M25 19L13 32l13 13" />
+    <!-- R -->
+    <path d="M32 45V19h8.5a6.5 6.5 0 0 1 0 13H32" />
+    <path d="M38.5 32L45 45" />
+  </g>
+  <!-- Editorial Accent Dot -->
+  <circle cx="50.5" cy="43.5" r="2.8" fill="#ffbe76" />
+</svg>
