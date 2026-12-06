@@ -1,3 +1,5 @@
+import calqThumbnail from '@/assets/project-calq.png';
+import cloudAttendThumbnail from '@/assets/project-cloud-attend.png';
 import finestThumbnail from '@/assets/project-finest.jpg';
 import type { ProjectItem } from '@/types/portfolio';
 
@@ -20,6 +22,8 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://play.google.com/store/apps/details?id=com.kavee137.CloudAttend&hl=en',
     liveLabel: 'Google Play',
     iconKind: 'qr',
+    thumbnailSrc: cloudAttendThumbnail,
+    thumbnailAlt: 'Cloud Attend on Google Play Store',
   },
   {
     id: 'finest-trading',
@@ -40,7 +44,7 @@ export const PROJECTS: ProjectItem[] = [
     liveLabel: 'Live Site',
     iconKind: 'web',
     thumbnailSrc: finestThumbnail,
-    thumbnailAlt: 'Finest Trading automotive web project',
+    thumbnailAlt: 'Finest Trading automotive web application',
   },
   {
     id: 'naviq-bus-tracker',
@@ -94,5 +98,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://play.google.com/store/apps/details?id=com.kavee137.CalQ&hl=en',
     liveLabel: 'Google Play',
     iconKind: 'calculator',
+    thumbnailSrc: calqThumbnail,
+    thumbnailAlt: 'CalQ on Google Play Store',
   },
 ];

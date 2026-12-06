@@ -62,11 +62,11 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
             <div className="p-6 sm:p-8">
               {project.thumbnailSrc && (
-                <div className="mb-6 overflow-hidden rounded-2xl border border-[#141414]/10 dark:border-white/10">
+                <div className="mb-6 overflow-hidden rounded-2xl border border-[#141414]/10 bg-white dark:border-white/10">
                   <img
                     src={project.thumbnailSrc}
                     alt={project.thumbnailAlt || project.title}
-                    className="aspect-[16/9] w-full object-cover"
+                    className="max-h-72 w-full object-contain object-center"
                   />
                 </div>
               )}

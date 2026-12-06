@@ -145,87 +145,177 @@ export function ProjectsSection() {
 
           {/* Compact Modern Editorial Grid */}
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <article
-                key={project.id}
-                className="project-card group flex flex-col justify-between rounded-[22px] border border-[#141414]/10 bg-[#faf8f5] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d9480f]/50 hover:bg-white hover:shadow-[0_24px_55px_-24px_rgba(217,72,15,0.22)] dark:border-white/10 dark:bg-[#1e1511] dark:hover:border-[#ff8a2b]/60 dark:hover:bg-[#261a15] sm:p-7"
-              >
-                <div>
-                  {/* Card Top Bar */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#141414] transition-colors duration-300 group-hover:bg-[#d9480f] dark:bg-[#2d1e17]">
-                        <ProjectIcon kind={project.iconKind} />
-                      </span>
-                      <span className="font-display text-2xl text-[#141414]/35 transition-colors group-hover:text-[#d9480f] dark:text-white/25 dark:group-hover:text-[#ff8a2b]">
-                        {project.index}
+            {filteredProjects.map((project) => {
+              const hasBgImage = Boolean(project.thumbnailSrc);
+              return (
+                <article
+                  key={project.id}
+                  className={`project-card group relative flex flex-col justify-between overflow-hidden rounded-[22px] border p-6 transition-all duration-300 hover:-translate-y-1 sm:p-7 ${
+                    hasBgImage
+                      ? 'border-[#141414]/15 bg-[#120b08] text-white shadow-[0_22px_55px_-24px_rgba(20,10,5,0.4)] hover:border-[#d9480f]/75 hover:shadow-[0_26px_65px_-22px_rgba(217,72,15,0.35)] dark:border-white/15'
+                      : 'border-[#141414]/10 bg-[#faf8f5] hover:border-[#d9480f]/50 hover:bg-white hover:shadow-[0_24px_55px_-24px_rgba(217,72,15,0.22)] dark:border-white/10 dark:bg-[#1e1511] dark:hover:border-[#ff8a2b]/60 dark:hover:bg-[#261a15]'
+                  }`}
+                >
+                  {/* Optional Background Image with Editorial Readability Scrim */}
+                  {hasBgImage && project.thumbnailSrc && (
+                    <>
+                      <img
+                        src={project.thumbnailSrc}
+                        alt={project.thumbnailAlt || project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#110a07]/95 via-[#110a07]/82 to-[#110a07]/62 transition-opacity duration-300 group-hover:via-[#110a07]/76 group-hover:to-[#110a07]/54"
+                      />
+                    </>
+                  )}
+
+                  <div className="relative z-10">
+                    {/* Card Top Bar */}
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors duration-300 ${
+                            hasBgImage
+                              ? 'bg-[#d9480f] shadow-lg group-hover:bg-[#f76707]'
+                              : 'bg-[#141414] group-hover:bg-[#d9480f] dark:bg-[#2d1e17]'
+                          }`}
+                        >
+                          <ProjectIcon kind={project.iconKind} />
+                        </span>
+                        <span
+                          className={`font-display text-2xl transition-colors ${
+                            hasBgImage
+                              ? 'text-white/65 group-hover:text-[#ffbe76]'
+                              : 'text-[#141414]/35 group-hover:text-[#d9480f] dark:text-white/25 dark:group-hover:text-[#ff8a2b]'
+                          }`}
+                        >
+                          {project.index}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`rounded-full px-3 py-1 font-mono text-[10px] font-medium tracking-[0.14em] uppercase ${
+                          hasBgImage
+                            ? 'border border-white/25 bg-black/45 text-[#ffbe76] backdrop-blur-sm'
+                            : 'border border-[#d9480f]/25 bg-white text-[#d9480f] dark:border-[#ff8a2b]/30 dark:bg-[#140e0b] dark:text-[#ff8a2b]'
+                        }`}
+                      >
+                        {project.badge}
                       </span>
                     </div>
 
-                    <span className="rounded-full border border-[#d9480f]/25 bg-white px-3 py-1 font-mono text-[10px] font-medium tracking-[0.14em] text-[#d9480f] uppercase dark:border-[#ff8a2b]/30 dark:bg-[#140e0b] dark:text-[#ff8a2b]">
-                      {project.badge}
-                    </span>
+                    {/* Title & Category */}
+                    <h3
+                      className={`mt-6 text-2xl font-semibold tracking-tight ${
+                        hasBgImage
+                          ? 'text-white'
+                          : 'text-[#141414] dark:text-[#f7f3ee]'
+                      }`}
+                    >
+                      {project.title}
+                    </h3>
+                    <p
+                      className={`mt-1 font-serif-editorial text-lg italic ${
+                        hasBgImage
+                          ? 'text-[#ffbe76]'
+                          : 'text-[#d9480f] dark:text-[#ff8a2b]'
+                      }`}
+                    >
+                      {project.category}
+                    </p>
+
+                    {/* Concise Description */}
+                    <p
+                      className={`mt-3 text-sm leading-relaxed ${
+                        hasBgImage
+                          ? 'text-white/88'
+                          : 'text-[#3d3a36] dark:text-white/75'
+                      }`}
+                    >
+                      {project.description}
+                    </p>
+
+                    {/* Compact Tech Pills */}
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className={`rounded-full px-2.5 py-1 font-mono text-[10px] ${
+                            hasBgImage
+                              ? 'border border-white/20 bg-black/40 text-white/90 backdrop-blur-sm'
+                              : 'border border-[#141414]/10 bg-white text-[#3d3a36] dark:border-white/10 dark:bg-[#120c09] dark:text-white/80'
+                          }`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 4 && (
+                        <span
+                          className={`rounded-full px-2.5 py-1 font-mono text-[10px] ${
+                            hasBgImage
+                              ? 'border border-white/20 bg-black/40 text-white/75 backdrop-blur-sm'
+                              : 'border border-[#141414]/10 bg-white text-[#706b64] dark:border-white/10 dark:bg-[#120c09] dark:text-white/55'
+                          }`}
+                        >
+                          +{project.technologies.length - 4}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Title & Category */}
-                  <h3 className="mt-6 text-2xl font-semibold tracking-tight text-[#141414] dark:text-[#f7f3ee]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 font-serif-editorial text-lg italic text-[#d9480f] dark:text-[#ff8a2b]">
-                    {project.category}
-                  </p>
-
-                  {/* Concise Description */}
-                  <p className="mt-3 text-sm leading-relaxed text-[#3d3a36] dark:text-white/75">
-                    {project.description}
-                  </p>
-
-                  {/* Compact Tech Pills */}
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-[#141414]/10 bg-white px-2.5 py-1 font-mono text-[10px] text-[#3d3a36] dark:border-white/10 dark:bg-[#120c09] dark:text-white/80"
+                  {/* Action Footer */}
+                  <div
+                    className={`relative z-10 mt-7 flex items-center justify-between gap-3 border-t pt-4 ${
+                      hasBgImage
+                        ? 'border-white/20'
+                        : 'border-[#141414]/10 dark:border-white/10'
+                    }`}
+                  >
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase transition-colors ${
+                          hasBgImage
+                            ? 'bg-white text-[#141414] hover:bg-[#d9480f] hover:text-white'
+                            : 'bg-[#141414] text-white hover:bg-[#d9480f] dark:bg-white dark:text-[#141414] dark:hover:bg-[#d9480f] dark:hover:text-white'
+                        }`}
                       >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 4 && (
-                      <span className="rounded-full border border-[#141414]/10 bg-white px-2.5 py-1 font-mono text-[10px] text-[#706b64] dark:border-white/10 dark:bg-[#120c09] dark:text-white/55">
-                        +{project.technologies.length - 4}
+                        <span>{project.liveLabel || 'Open Link'}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ) : (
+                      <span
+                        className={`font-mono text-[11px] ${
+                          hasBgImage
+                            ? 'text-white/75'
+                            : 'text-[#706b64] dark:text-white/55'
+                        }`}
+                      >
+                        {project.urlNote}
                       </span>
                     )}
-                  </div>
-                </div>
 
-                {/* Action Footer */}
-                <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#141414]/10 pt-4 dark:border-white/10">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#141414] px-4 py-2 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#d9480f] dark:bg-white dark:text-[#141414] dark:hover:bg-[#d9480f] dark:hover:text-white"
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className={`font-mono text-[11px] font-medium tracking-[0.14em] uppercase underline underline-offset-4 transition-colors ${
+                        hasBgImage
+                          ? 'text-white/90 decoration-white/40 hover:text-[#ffbe76] hover:decoration-[#ffbe76]'
+                          : 'text-[#3d3a36] decoration-[#141414]/25 hover:text-[#d9480f] hover:decoration-[#d9480f] dark:text-white/75 dark:decoration-white/25 dark:hover:text-[#ff8a2b] dark:hover:decoration-[#ff8a2b]'
+                      }`}
                     >
-                      <span>{project.liveLabel || 'Open Link'}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  ) : (
-                    <span className="font-mono text-[11px] text-[#706b64] dark:text-white/55">
-                      {project.urlNote}
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#3d3a36] uppercase underline decoration-[#141414]/25 underline-offset-4 transition-colors hover:text-[#d9480f] hover:decoration-[#d9480f] dark:text-white/75 dark:decoration-white/25 dark:hover:text-[#ff8a2b] dark:hover:decoration-[#ff8a2b]"
-                  >
-                    Details
-                  </button>
-                </div>
-              </article>
-            ))}
+                      Details
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
 
             {/* Google Play Developer Console Spotlight Card */}
             {activeFilter !== 'WEB' && (
