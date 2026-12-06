@@ -7,6 +7,7 @@ import { SITE_CONFIG } from '@/data/site';
 import { scrollToSection } from '@/hooks/useLenis';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap } from '@/lib/gsap';
+import { createBidirectionalStagger } from '@/lib/scrollStagger';
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,25 +16,37 @@ export function AboutSection() {
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const frame = frameRef.current;
-    if (!frame || reducedMotion || window.innerWidth < 1024) return;
+    if (!section || !frame || reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        frame.querySelector('.about-portrait-img'),
-        { yPercent: -4, scale: 1.04 },
-        {
-          yPercent: 4,
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: frame,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+      if (window.innerWidth >= 1024) {
+        gsap.fromTo(
+          frame.querySelector('.about-portrait-img'),
+          { yPercent: -4, scale: 1.04 },
+          {
+            yPercent: 4,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      createBidirectionalStagger({
+        trigger: section,
+        targets: '.about-stagger-item',
+        start: 'top 82%',
+        end: 'bottom 16%',
+        stagger: 0.09,
+        distance: 32,
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -51,18 +64,18 @@ export function AboutSection() {
           <GrainOverlay opacity="opacity-[0.06]" />
 
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -top-24 -left-20 h-80 w-80 rounded-full bg-[#ff8a2b]/25 blur-3xl" />
-            <div className="absolute bottom-0 left-[20%] h-72 w-72 rounded-full bg-[#5c1406]/35 blur-2xl" />
+            <div className="absolute -top-24 -left-20 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(255,138,43,0.28)_0%,transparent_70%)]" />
+            <div className="absolute bottom-0 left-[20%] h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(92,20,6,0.35)_0%,transparent_70%)]" />
           </div>
 
           <div className="relative z-10 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
             {/* LEFT BURNT-ORANGE PORTRAIT & RECOGNITION PANEL (5 cols) */}
             <div
               ref={frameRef}
-              className="relative flex flex-col justify-between overflow-hidden rounded-[22px] px-4 pt-6 pb-4 text-white sm:px-6 sm:pt-8 lg:col-span-5"
+              className="about-stagger-item relative flex flex-col justify-between overflow-hidden rounded-[22px] px-4 pt-6 pb-4 text-white sm:px-6 sm:pt-8 lg:col-span-5"
             >
               <div className="relative z-10 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase backdrop-blur-sm">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1 font-mono text-[10px] tracking-[0.2em] uppercase">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#ffbe76]" />
                   01 / Profile
                 </span>
@@ -86,7 +99,7 @@ export function AboutSection() {
                     onError={() => setImgError(true)}
                     loading="lazy"
                     decoding="async"
-                    className="about-portrait-img block h-auto w-full object-contain object-bottom drop-shadow-[0_24px_45px_rgba(20,5,0,0.45)]"
+                    className="about-portrait-img block h-auto w-full object-contain object-bottom"
                   />
                 ) : (
                   <div className="flex h-72 w-full items-center justify-center rounded-2xl bg-[#1a0a05]/40">
@@ -118,7 +131,7 @@ export function AboutSection() {
             </div>
 
             {/* RIGHT EDITORIAL SHEET — REDESIGNED CLEAN ARCHITECTURAL LAYOUT (7 cols) */}
-            <div className="flex flex-col justify-between rounded-[22px] bg-white p-7 text-[#141414] shadow-[0_24px_70px_-20px_rgba(20,5,0,0.35)] transition-colors duration-300 dark:border dark:border-white/10 dark:bg-[#140e0b] dark:text-[#f7f3ee] sm:p-10 lg:col-span-7 lg:p-12">
+            <div className="about-stagger-item flex flex-col justify-between rounded-[22px] bg-white p-7 text-[#141414] shadow-[0_24px_70px_-20px_rgba(20,5,0,0.35)] transition-colors duration-300 dark:border dark:border-white/10 dark:bg-[#140e0b] dark:text-[#f7f3ee] sm:p-10 lg:col-span-7 lg:p-12">
               {/* Top Meta & Narrative */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#141414]/10 pb-5 dark:border-white/10">
@@ -156,7 +169,7 @@ export function AboutSection() {
               </div>
 
               {/* SECOND SECTION OF ABOUT: Editorial Role & Education Ledger */}
-              <div className="mt-10 border-t border-[#141414]/12 pt-8 dark:border-white/12">
+              <div className="about-stagger-item mt-10 border-t border-[#141414]/12 pt-8 dark:border-white/12">
                 {/* Current Role Highlight Strip */}
                 <div className="flex flex-col justify-between gap-3 border-b border-[#141414]/10 pb-6 dark:border-white/10 sm:flex-row sm:items-center">
                   <div>

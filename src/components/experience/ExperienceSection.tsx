@@ -5,6 +5,7 @@ import { RevealText } from '@/components/animations/RevealText';
 import { ADDITIONAL_EXPERIENCES, EXPERIENCES } from '@/data/experience';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap } from '@/lib/gsap';
+import { createBidirectionalStagger } from '@/lib/scrollStagger';
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -32,23 +33,13 @@ export function ExperienceSection() {
         }
       );
 
-      gsap.utils.toArray<HTMLElement>('.experience-card').forEach((card, idx) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            delay: idx * 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 86%',
-              once: true,
-            },
-          }
-        );
+      createBidirectionalStagger({
+        trigger: section,
+        targets: '.experience-card',
+        start: 'top 82%',
+        end: 'bottom 14%',
+        stagger: 0.1,
+        distance: 32,
       });
     }, sectionRef);
 
@@ -66,10 +57,10 @@ export function ExperienceSection() {
         <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Left Sticky Burnt-Orange Gradient Panel */}
           <div className="hero-ember-gradient relative overflow-hidden rounded-[26px] p-7 text-white shadow-[0_28px_80px_-28px_rgba(40,12,4,0.35)] sm:rounded-[30px] sm:p-10 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
-            <GrainOverlay opacity="opacity-[0.06]" />
+            <GrainOverlay opacity="opacity-[0.04]" />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[#ff8a2b]/25 blur-3xl"
+              className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,138,43,0.28)_0%,transparent_70%)]"
             />
 
             <div className="relative z-10">

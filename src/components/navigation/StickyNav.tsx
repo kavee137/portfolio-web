@@ -27,7 +27,7 @@ export function StickyNav({
           : 'pointer-events-none -translate-y-4 opacity-0'
       }`}
     >
-      <div className="flex items-center justify-between rounded-full border border-[#141414]/10 bg-[#faf8f5]/92 px-4 py-2.5 shadow-[0_12px_36px_-12px_rgba(20,10,5,0.18)] backdrop-blur-md transition-colors dark:border-white/12 dark:bg-[#16100d]/92 sm:px-6">
+      <div className="flex items-center justify-between rounded-full border border-[#141414]/10 bg-[#faf8f5]/96 px-4 py-2.5 shadow-[0_12px_36px_-12px_rgba(20,10,5,0.18)] transition-colors dark:border-white/12 dark:bg-[#16100d]/96 sm:px-6">
         <button
           type="button"
           onClick={() => scrollToSection('hero')}

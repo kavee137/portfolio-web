@@ -15,6 +15,7 @@ import { PROJECTS } from '@/data/projects';
 import { SITE_CONFIG } from '@/data/site';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { gsap } from '@/lib/gsap';
+import { createBidirectionalStagger } from '@/lib/scrollStagger';
 import type { ProjectCategoryGroup, ProjectIconKind, ProjectItem } from '@/types/portfolio';
 import { ProjectDetailModal } from './ProjectDetailModal';
 
@@ -58,22 +59,14 @@ export function ProjectsSection() {
     if (!section || reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.project-card',
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.07,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 80%',
-            once: true,
-          },
-        }
-      );
+      createBidirectionalStagger({
+        trigger: section,
+        targets: '.project-card',
+        start: 'top 82%',
+        end: 'bottom 14%',
+        stagger: 0.075,
+        distance: 30,
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -200,7 +193,7 @@ export function ProjectsSection() {
                       <span
                         className={`rounded-full px-3 py-1 font-mono text-[10px] font-medium tracking-[0.14em] uppercase ${
                           hasBgImage
-                            ? 'border border-white/25 bg-black/45 text-[#ffbe76] backdrop-blur-sm'
+                            ? 'border border-white/25 bg-black/65 text-[#ffbe76]'
                             : 'border border-[#d9480f]/25 bg-white text-[#d9480f] dark:border-[#ff8a2b]/30 dark:bg-[#140e0b] dark:text-[#ff8a2b]'
                         }`}
                       >
@@ -246,7 +239,7 @@ export function ProjectsSection() {
                           key={tech}
                           className={`rounded-full px-2.5 py-1 font-mono text-[10px] ${
                             hasBgImage
-                              ? 'border border-white/20 bg-black/40 text-white/90 backdrop-blur-sm'
+                              ? 'border border-white/20 bg-black/60 text-white/95'
                               : 'border border-[#141414]/10 bg-white text-[#3d3a36] dark:border-white/10 dark:bg-[#120c09] dark:text-white/80'
                           }`}
                         >
@@ -257,7 +250,7 @@ export function ProjectsSection() {
                         <span
                           className={`rounded-full px-2.5 py-1 font-mono text-[10px] ${
                             hasBgImage
-                              ? 'border border-white/20 bg-black/40 text-white/75 backdrop-blur-sm'
+                              ? 'border border-white/20 bg-black/60 text-white/80'
                               : 'border border-[#141414]/10 bg-white text-[#706b64] dark:border-white/10 dark:bg-[#120c09] dark:text-white/55'
                           }`}
                         >

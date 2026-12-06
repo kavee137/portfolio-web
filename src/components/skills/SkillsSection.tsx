@@ -2,9 +2,10 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { GrainOverlay } from '@/components/animations/GrainOverlay';
-import { RevealText } from '@/components/animations/RevealText';
 import { MARQUEE_TECHNOLOGIES, SKILL_CATEGORIES } from '@/data/skills';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type { SkillCategoryKey } from '@/types/portfolio';
+import { Capability3DCard } from './Capability3DCard';
 
 type FilterTab = 'ALL' | SkillCategoryKey;
 
@@ -19,6 +20,7 @@ const FILTER_TABS: { key: FilterTab; label: string; index: string }[] = [
 ];
 
 export function SkillsSection() {
+  const reducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<FilterTab>('ALL');
 
   const selectedCategory = useMemo(
@@ -34,18 +36,54 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative bg-[#faf8f5] py-14 transition-colors duration-300 dark:bg-[#0c0807] sm:py-20 lg:py-24"
+      className="relative overflow-x-clip bg-[#faf8f5] py-14 transition-colors duration-300 dark:bg-[#0c0807] sm:py-20 lg:py-24"
     >
       <div className="w-full px-3 sm:px-5 lg:px-6">
-        {/* Hero-Consistent Outer Split Container */}
-        <div className="overflow-hidden rounded-[26px] border border-[#141414]/10 bg-white shadow-[0_28px_80px_-28px_rgba(20,10,5,0.16)] transition-colors duration-300 dark:border-white/10 dark:bg-[#140e0b] sm:rounded-[32px]">
+        {/* Hero-Consistent Outer Split Container (overflow-visible so 3D zoomed-in cards fly freely from viewer's side) */}
+        <div
+          style={{ perspective: '1000px' }}
+          className="rounded-[26px] border border-[#141414]/10 bg-white shadow-[0_28px_80px_-28px_rgba(20,10,5,0.16)] transition-colors duration-300 dark:border-white/10 dark:bg-[#140e0b] sm:rounded-[32px]"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* LEFT BURNT-ORANGE NAVIGATION & TITLE PANEL */}
-            <div className="hero-ember-gradient relative flex flex-col justify-between overflow-hidden p-7 text-white sm:p-10 lg:col-span-4 lg:p-11">
-              <GrainOverlay opacity="opacity-[0.06]" />
+            {/* LEFT BURNT-ORANGE CORE CAPABILITIES PANEL — Z-Depth Zoom-In-to-Out from Viewer's Side */}
+            <motion.div
+              initial={
+                reducedMotion
+                  ? { opacity: 1 }
+                  : {
+                      opacity: 0,
+                      x: 0,
+                      y: 0,
+                      z: 260,
+                      scale: 1.85,
+                      rotateX: 6,
+                      rotateY: 0,
+                    }
+              }
+              whileInView={{
+                opacity: 1,
+                x: 0,
+                y: 0,
+                z: 0,
+                scale: 1,
+                rotateX: 0,
+                rotateY: 0,
+              }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.78,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{
+                transformPerspective: 850,
+                transformStyle: 'preserve-3d',
+              }}
+              className="hero-ember-gradient relative flex flex-col justify-between overflow-hidden rounded-t-[26px] p-7 text-white sm:rounded-t-[32px] sm:p-10 lg:col-span-4 lg:rounded-tl-[32px] lg:rounded-tr-none lg:rounded-bl-none lg:p-11"
+            >
+              <GrainOverlay opacity="opacity-[0.04]" />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[#ff8a2b]/25 blur-3xl"
+                className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,138,43,0.28)_0%,transparent_70%)]"
               />
 
               <div className="relative z-10">
@@ -56,11 +94,9 @@ export function SkillsSection() {
                   </span>
                 </div>
 
-                <RevealText>
-                  <h2 className="mt-5 font-display text-[clamp(2.8rem,5.4vw,4.6rem)] leading-[0.88] tracking-[0.01em] text-white">
-                    CORE CAPABILITIES.
-                  </h2>
-                </RevealText>
+                <h2 className="mt-5 font-display text-[clamp(2.8rem,5.4vw,4.6rem)] leading-[0.88] tracking-[0.01em] text-white">
+                  CORE CAPABILITIES.
+                </h2>
 
                 <p className="mt-2 font-serif-editorial text-2xl italic text-[#ffbe76]">
                   Web, Mobile &amp; Motion
@@ -116,23 +152,25 @@ export function SkillsSection() {
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
 
-            {/* RIGHT EDITORIAL BENTO SHEET */}
-            <div className="flex flex-col justify-between bg-white p-6 transition-colors duration-300 dark:bg-[#140e0b] sm:p-10 lg:col-span-8 lg:p-12">
+            {/* RIGHT 3D EDITORIAL BENTO SHEET (overflow-visible so zoomed cards appear directly from user's side) */}
+            <div className="flex flex-col justify-between bg-transparent p-6 sm:p-10 lg:col-span-8 lg:p-12">
               <AnimatePresence mode="wait">
                 {!selectedCategory ? (
                   <motion.div
                     key="all-disciplines"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    style={{ perspective: '1000px' }}
                     className="grid grid-cols-1 gap-4 md:grid-cols-2"
                   >
                     {SKILL_CATEGORIES.map((category, idx) => (
-                      <div
+                      <Capability3DCard
                         key={category.key}
+                        index={idx}
                         onClick={() => setActiveTab(category.key)}
                         role="button"
                         tabIndex={0}
@@ -142,7 +180,7 @@ export function SkillsSection() {
                             setActiveTab(category.key);
                           }
                         }}
-                        className="group flex cursor-pointer flex-col justify-between rounded-[20px] border border-[#141414]/10 bg-[#faf8f5] p-5 transition-all duration-300 hover:border-[#d9480f]/55 hover:bg-white hover:shadow-[0_18px_45px_-22px_rgba(217,72,15,0.25)] dark:border-white/10 dark:bg-[#1e1511] dark:hover:border-[#ff8a2b]/60 dark:hover:bg-[#261a15] sm:p-6"
+                        className="group cursor-pointer rounded-[20px] border border-[#141414]/10 bg-[#faf8f5] p-5 hover:border-[#d9480f]/55 hover:bg-white hover:shadow-[0_24px_55px_-20px_rgba(217,72,15,0.28)] dark:border-white/10 dark:bg-[#1e1511] dark:hover:border-[#ff8a2b]/60 dark:hover:bg-[#261a15] sm:p-6"
                       >
                         <div>
                           <div className="flex items-center justify-between">
@@ -170,16 +208,16 @@ export function SkillsSection() {
                             </span>
                           ))}
                         </div>
-                      </div>
+                      </Capability3DCard>
                     ))}
                   </motion.div>
                 ) : (
                   <motion.div
                     key={selectedCategory.key}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
                     className="flex h-full flex-col justify-between"
                   >
                     <div>
@@ -205,24 +243,30 @@ export function SkillsSection() {
                         </button>
                       </div>
 
-                      <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                      <div
+                        style={{ perspective: '1000px' }}
+                        className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2"
+                      >
                         {selectedCategory.items.map((tech, idx) => (
-                          <div
+                          <Capability3DCard
                             key={tech.name}
-                            className="flex items-center justify-between rounded-2xl border border-[#141414]/10 bg-[#faf8f5] p-5 transition-colors hover:border-[#d9480f]/50 hover:bg-white dark:border-white/10 dark:bg-[#1e1511] dark:hover:border-[#ff8a2b]/60 dark:hover:bg-[#261a15]"
+                            index={idx}
+                            className="rounded-2xl border border-[#141414]/10 bg-[#faf8f5] p-5 hover:border-[#d9480f]/50 hover:bg-white dark:border-white/10 dark:bg-[#1e1511] dark:hover:border-[#ff8a2b]/60 dark:hover:bg-[#261a15]"
                           >
-                            <div>
-                              <p className="text-base font-semibold text-[#141414] dark:text-[#f7f3ee]">
-                                {tech.name}
-                              </p>
-                              <p className="mt-0.5 font-mono text-[11px] text-[#706b64] dark:text-white/60">
-                                {tech.role}
-                              </p>
+                            <div className="flex items-center justify-between gap-3">
+                              <div>
+                                <p className="text-base font-semibold text-[#141414] dark:text-[#f7f3ee]">
+                                  {tech.name}
+                                </p>
+                                <p className="mt-0.5 font-mono text-[11px] text-[#706b64] dark:text-white/60">
+                                  {tech.role}
+                                </p>
+                              </div>
+                              <span className="font-mono text-xs font-semibold text-[#d9480f] dark:text-[#ff8a2b]">
+                                0{idx + 1}
+                              </span>
                             </div>
-                            <span className="font-mono text-xs font-semibold text-[#d9480f] dark:text-[#ff8a2b]">
-                              0{idx + 1}
-                            </span>
-                          </div>
+                          </Capability3DCard>
                         ))}
                       </div>
                     </div>
@@ -233,7 +277,7 @@ export function SkillsSection() {
           </div>
 
           {/* Bottom Dark Obsidian Marquee Strip */}
-          <div className="border-t border-[#141414]/10 bg-[#141414] py-4 text-white dark:border-white/10 dark:bg-[#090504]">
+          <div className="overflow-hidden rounded-b-[26px] border-t border-[#141414]/10 bg-[#141414] py-4 text-white dark:border-white/10 dark:bg-[#090504] sm:rounded-b-[32px]">
             <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
               {marqueeDoubled.map((item, idx) => (
                 <span key={`${item}-${idx}`} className="flex items-center gap-8">
